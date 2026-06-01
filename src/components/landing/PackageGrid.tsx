@@ -1,6 +1,7 @@
 import { createPublicClient } from '@/lib/supabase/server';
 import type { Package } from '@/types';
 import { formatRupiah, formatDateShort, getRemainingSeats, generateWAUrl } from '@/lib/utils';
+import Link from 'next/link';
 
 function PackageCardSkeleton() {
   return (
@@ -106,39 +107,36 @@ function PackageCard({ pkg }: { pkg: Package }) {
         <div className="package-card__divider" />
 
         <div className="package-card__footer">
-          <div>
-            <p className="package-card__price-label">
-              Mulai dari
-            </p>
-            <p className="package-card__price">{formatRupiah(pkg.price_full)}</p>
-            <p className="package-card__seat">
-              {remaining > 0
-                ? `${remaining} seat tersisa`
-                : <span style={{ color: 'var(--color-urgent-text)' }}>Penuh</span>
-              }
-            </p>
+          <div className="package-card__price-row">
+            <div className="package-card__price-group">
+              <span className="package-card__price-label">Mulai dari</span>
+              <span className="package-card__price">{formatRupiah(pkg.price_full)}</span>
+            </div>
+            <span className="package-card__seat">
+              {remaining > 0 ? (
+                `${remaining} seat tersisa`
+              ) : (
+                <span style={{ color: 'var(--color-urgent-text)' }}>Penuh</span>
+              )}
+            </span>
           </div>
 
           {isUmroh ? (
-            <a
+            <Link
               href={`/paket/${pkg.slug}`}
-              className="btn btn--dashboard-outline btn--sm"
+              className="btn btn--dashboard-outline btn--sm package-card__btn"
               id={`pkg-booking-${pkg.slug}`}
-              data-package-id={pkg.id}
-              data-departure-date={pkg.departure_date}
-              style={{ flexShrink: 0 }}
               aria-disabled={remaining === 0}
             >
-              {remaining > 0 ? 'Booking' : 'Habis'}
-            </a>
+              {remaining > 0 ? 'Booking Sekarang' : 'Habis Terpesan'}
+            </Link>
           ) : (
             <a
               href={waUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn btn--dashboard-outline btn--sm"
+              className="btn btn--dashboard-outline btn--sm package-card__btn"
               id={`pkg-minat-${pkg.slug}`}
-              style={{ flexShrink: 0 }}
             >
               Daftar Minat
             </a>
@@ -192,15 +190,7 @@ export async function PackageGrid() {
         </p>
 
         {/* Grid */}
-        <div
-          style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fill, minmax(300px, 1fr))',
-            gap: 'var(--space-6)',
-            marginTop: 'var(--space-10)',
-          }}
-          aria-label="Daftar paket perjalanan"
-        >
+        <div className="packages-grid" aria-label="Daftar paket perjalanan">
           {error ? (
             // Error state
             <div

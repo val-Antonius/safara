@@ -130,43 +130,25 @@ export function Features() {
         </div>
 
         {/* Stats */}
-        <div
-          style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(4, 1fr)',
-            gap: 'var(--space-6)',
-            marginTop: 'var(--space-12)',
-            padding: 'var(--space-8)',
-            background: 'var(--color-forest-800)',
-            borderRadius: 'var(--radius-xl)',
-          }}
-        >
+        <div className="features__stats">
           {[
             { value: '5.000+', label: 'Jemaah Diberangkatkan' },
             { value: '100%', label: 'Visa Terproses' },
             { value: '15+', label: 'Tahun Pengalaman' },
             { value: '4.9★', label: 'Rating Kepuasan' },
           ].map((stat, i) => (
-            <div key={i} style={{ textAlign: 'center' }}>
-              <p
-                style={{
-                  fontSize: 'var(--text-heading-xl)',
-                  fontWeight: 'var(--font-weight-bold)',
-                  color: 'var(--color-gold-400)',
-                  lineHeight: 1,
-                }}
-              >
-                {stat.value}
+            <div key={i} className="features__stats-item">
+              <p className="features__stats-value">
+                {stat.value.endsWith('★') ? (
+                  <>
+                    {stat.value.slice(0, -1)}
+                    <span className="features__stats-star">★</span>
+                  </>
+                ) : (
+                  stat.value
+                )}
               </p>
-              <p
-                style={{
-                  fontSize: 'var(--text-caption)',
-                  color: 'var(--color-text-inverse-muted)',
-                  marginTop: 'var(--space-2)',
-                }}
-              >
-                {stat.label}
-              </p>
+              <p className="features__stats-label">{stat.label}</p>
             </div>
           ))}
         </div>

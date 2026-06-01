@@ -1,7 +1,9 @@
 'use client';
 
+import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { Sidebar } from '@/components/dashboard/Sidebar';
+import { getInitials } from '@/lib/utils';
 import type { User } from '@/types';
 
 const adminNavItems = [
@@ -59,6 +61,7 @@ const adminNavItems = [
 
 export function AdminLayoutClient({ user, children }: { user: User; children: React.ReactNode }) {
   const router = useRouter();
+  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
 
   return (
     <div className="dashboard-layout">
@@ -66,8 +69,48 @@ export function AdminLayoutClient({ user, children }: { user: User; children: Re
         user={user}
         navItems={adminNavItems}
         onLogout={() => router.push('/')}
+        isOpen={isSidebarOpen}
+        onClose={() => setIsSidebarOpen(false)}
       />
       <main className="dashboard-main">
+        {/* Header untuk tampilan Mobile */}
+        <header className="dashboard-mobile-header">
+          <button
+            onClick={() => setIsSidebarOpen(true)}
+            aria-label="Buka Menu"
+            style={{ color: 'inherit', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
+            id="mobile-admin-sidebar-toggle"
+          >
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <line x1="4" y1="12" x2="20" y2="12" />
+              <line x1="4" y1="6" x2="20" y2="6" />
+              <line x1="4" y1="18" x2="20" y2="18" />
+            </svg>
+          </button>
+          
+          <span style={{ fontFamily: 'var(--font-display)', fontSize: '1.25rem', fontWeight: 'bold' }}>
+            Sa<em style={{ color: 'var(--color-gold-400)', fontStyle: 'italic' }}>fara</em> Admin
+          </span>
+
+          <div
+            style={{
+              width: '28px',
+              height: '28px',
+              borderRadius: '50%',
+              background: 'var(--color-gold-500)',
+              color: 'var(--color-forest-800)',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              fontSize: '11px',
+              fontWeight: 'bold',
+            }}
+            aria-hidden="true"
+          >
+            {getInitials(user.full_name)}
+          </div>
+        </header>
+
         <div className="dashboard-content page-enter">
           {children}
         </div>
@@ -75,3 +118,4 @@ export function AdminLayoutClient({ user, children }: { user: User; children: Re
     </div>
   );
 }
+

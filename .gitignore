@@ -39,3 +39,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Safara MVP exclusions
+/public/assets/landscape/
+/public/assets/package/
+/docs/
+

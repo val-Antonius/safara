@@ -19,13 +19,15 @@ interface SidebarProps {
   unreadCount?: number;
   navItems: NavItem[];
   onLogout?: () => void;
+  isOpen?: boolean;
+  onClose?: () => void;
 }
 
 /**
  * Sidebar Dashboard — Background solid forest-800 (bukan glass)
  * Sesuai DesignRules.md §9.1
  */
-export function Sidebar({ user, unreadCount = 0, navItems, onLogout }: SidebarProps) {
+export function Sidebar({ user, unreadCount = 0, navItems, onLogout, isOpen = false, onClose }: SidebarProps) {
   const pathname = usePathname();
 
   async function handleLogout() {
@@ -36,7 +38,21 @@ export function Sidebar({ user, unreadCount = 0, navItems, onLogout }: SidebarPr
   }
 
   return (
-    <aside className="sidebar" role="navigation" aria-label="Navigasi dashboard">
+    <>
+      {isOpen && (
+        <div
+          className="sidebar-backdrop"
+          onClick={onClose}
+          style={{
+            position: 'fixed',
+            inset: 0,
+            background: 'rgba(0, 0, 0, 0.4)',
+            zIndex: 99,
+          }}
+          role="presentation"
+        />
+      )}
+      <aside className={`sidebar${isOpen ? ' sidebar--mobile-open' : ''}`} role="navigation" aria-label="Navigasi dashboard">
       {/* Brand */}
       <div className="sidebar__brand">
         <Link href="/" aria-label="Safara — Kembali ke beranda">
@@ -116,5 +132,6 @@ export function Sidebar({ user, unreadCount = 0, navItems, onLogout }: SidebarPr
         </button>
       </div>
     </aside>
+    </>
   );
 }

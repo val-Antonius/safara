@@ -54,17 +54,33 @@ export function Sidebar({ user, unreadCount = 0, navItems, onLogout, isOpen = fa
       )}
       <aside className={`sidebar${isOpen ? ' sidebar--mobile-open' : ''}`} role="navigation" aria-label="Navigasi dashboard">
       {/* Brand */}
-      <div className="sidebar__brand">
-        <Link href="/" aria-label="Safara — Kembali ke beranda">
+      <div className="sidebar__brand" style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: '2px' }}>
+        <Link href="/" aria-label="Safara — Kembali ke beranda" style={{ display: 'block', textDecoration: 'none' }}>
           <span
             style={{
               fontFamily: 'var(--font-display)',
               fontSize: '1.5rem',
               color: 'var(--color-text-inverse)',
               letterSpacing: 'var(--tracking-wide)',
+              display: 'block',
+              lineHeight: '1.1',
             }}
           >
             Sa<em style={{ color: 'var(--color-gold-400)', fontStyle: 'italic' }}>fara</em>
+          </span>
+          <span
+            style={{
+              display: 'block',
+              fontSize: '10px',
+              color: 'var(--color-text-inverse-muted)',
+              letterSpacing: 'var(--tracking-wide)',
+              textTransform: 'uppercase',
+              marginTop: '4px',
+              fontWeight: 'var(--font-weight-regular)',
+              opacity: 0.8,
+            }}
+          >
+            ← Kembali ke Beranda
           </span>
         </Link>
       </div>

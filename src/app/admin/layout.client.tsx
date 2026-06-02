@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
+import Link from 'next/link';
 import { Sidebar } from '@/components/dashboard/Sidebar';
 import { getInitials } from '@/lib/utils';
 import type { User } from '@/types';
@@ -88,9 +89,14 @@ export function AdminLayoutClient({ user, children }: { user: User; children: Re
             </svg>
           </button>
           
-          <span style={{ fontFamily: 'var(--font-display)', fontSize: '1.25rem', fontWeight: 'bold' }}>
-            Sa<em style={{ color: 'var(--color-gold-400)', fontStyle: 'italic' }}>fara</em> Admin
-          </span>
+          <Link href="/" aria-label="Safara — Kembali ke beranda" style={{ color: 'inherit', display: 'flex', flexDirection: 'column', alignItems: 'center', textDecoration: 'none' }}>
+            <span style={{ fontFamily: 'var(--font-display)', fontSize: '1.25rem', fontWeight: 'bold', lineHeight: '1.1' }}>
+              Sa<em style={{ color: 'var(--color-gold-400)', fontStyle: 'italic' }}>fara</em> Admin
+            </span>
+            <span style={{ fontSize: '8px', color: 'var(--color-text-inverse-muted)', textTransform: 'uppercase', letterSpacing: '0.05em', marginTop: '2px', fontWeight: 'var(--font-weight-regular)', opacity: 0.8 }}>
+              Kembali ke Beranda
+            </span>
+          </Link>
 
           <div
             style={{

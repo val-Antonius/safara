@@ -68,15 +68,18 @@ export default async function AdminBookingsPage({
 
       {/* Filter tabs */}
       <div
+        className="filter-tabs"
         style={{
           display: 'flex',
           gap: 'var(--space-2)',
-          flexWrap: 'wrap',
+          overflowX: 'auto',
+          flexWrap: 'nowrap',
           marginBottom: 'var(--space-5)',
           padding: 'var(--space-1)',
           background: 'var(--color-ivory-soft)',
           borderRadius: 'var(--radius-lg)',
-          width: 'fit-content',
+          width: '100%',
+          WebkitOverflowScrolling: 'touch',
         }}
         role="tablist"
         aria-label="Filter status booking"

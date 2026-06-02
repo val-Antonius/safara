@@ -125,12 +125,12 @@ export function BookingDetailClient({ booking, currentUserId, currentUserRole }:
         <StatusBadge status={booking.status} />
       </div>
 
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 320px', gap: 'var(--space-5)', alignItems: 'start' }}>
+      <div className="booking-detail-grid">
 
         {/* Main content */}
         <div>
           {/* Section tabs */}
-          <div style={{ display: 'flex', gap: 'var(--space-1)', marginBottom: 'var(--space-5)', borderBottom: '1px solid var(--color-border-light)' }}>
+          <div className="detail-tabs">
             {(['info', 'docs', 'payments', 'log'] as const).map((section) => {
               const labels = { info: 'Info', docs: `Dokumen (${booking.documents?.length ?? 0})`, payments: `Pembayaran (${booking.payments?.length ?? 0})`, log: 'Riwayat' };
               return (
@@ -143,7 +143,6 @@ export function BookingDetailClient({ booking, currentUserId, currentUserRole }:
                     fontSize: 'var(--text-body-sm)',
                     fontWeight: activeSection === section ? 'var(--font-weight-semibold)' : 'var(--font-weight-regular)',
                     color: activeSection === section ? 'var(--color-forest-800)' : 'var(--color-text-muted)',
-                    borderBottom: activeSection === section ? '2px solid var(--color-forest-800)' : '2px solid transparent',
                     background: 'none',
                     border: 'none',
                     borderBottomStyle: 'solid',
@@ -176,7 +175,7 @@ export function BookingDetailClient({ booking, currentUserId, currentUserRole }:
                     WhatsApp
                   </a>
                 </div>
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 'var(--space-4)', fontSize: 'var(--text-body-sm)' }}>
+                <div className="booking-info-grid" style={{ fontSize: 'var(--text-body-sm)' }}>
                   {[
                     { label: 'Nama', value: booking.user?.full_name },
                     { label: 'Email', value: booking.user?.email },
@@ -196,7 +195,7 @@ export function BookingDetailClient({ booking, currentUserId, currentUserRole }:
                 <div className="widget-card__header">
                   <span className="widget-card__title">Informasi Paket</span>
                 </div>
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 'var(--space-4)', fontSize: 'var(--text-body-sm)' }}>
+                <div className="booking-info-grid" style={{ fontSize: 'var(--text-body-sm)' }}>
                   {[
                     { label: 'Nama Paket', value: booking.package?.name },
                     { label: 'Tipe', value: booking.package?.type === 'umroh' ? 'Umroh' : 'Haji Khusus' },
@@ -220,7 +219,7 @@ export function BookingDetailClient({ booking, currentUserId, currentUserRole }:
                 <div className="widget-card__header">
                   <span className="widget-card__title">Ringkasan Pembayaran</span>
                 </div>
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: 'var(--space-4)' }}>
+                <div className="booking-summary-grid">
                   {[
                     { label: 'Total Harga', value: formatRupiah(booking.total_price), color: 'var(--color-text-primary)' },
                     { label: booking.payment_type === 'dp' ? 'Down Payment' : 'Pembayaran Penuh', value: formatRupiah(booking.dp_amount), color: 'var(--color-success-text)' },

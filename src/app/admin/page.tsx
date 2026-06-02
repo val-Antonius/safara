@@ -106,8 +106,8 @@ export default async function AdminPage() {
       </div>
 
       {/* Tabel booking terbaru */}
-      <div className="widget-card">
-        <div className="widget-card__header">
+      <div className="widget-card" style={{ padding: 0, overflow: 'hidden' }}>
+        <div className="widget-card__header" style={{ padding: 'var(--space-4) var(--space-5) 0 var(--space-5)' }}>
           <span className="widget-card__title">Booking Terbaru</span>
           <Link
             href="/admin/bookings"
@@ -118,7 +118,7 @@ export default async function AdminPage() {
           </Link>
         </div>
 
-        <div className="data-table-wrapper" style={{ border: 'none', borderRadius: 0, margin: '0 calc(var(--space-6) * -1)', padding: '0 var(--space-6)' }}>
+        <div className="data-table-wrapper" style={{ border: 'none', borderRadius: 0 }}>
           <table className="data-table" aria-label="Booking terbaru">
             <thead>
               <tr>

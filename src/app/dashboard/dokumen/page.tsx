@@ -2,7 +2,7 @@ import { redirect } from 'next/navigation';
 import Link from 'next/link';
 import { createClient } from '@/lib/supabase/server';
 import { StatusBadge } from '@/components/dashboard/StatusBadge';
-import { DocumentCard } from '@/components/dashboard/DocumentCard';
+import { DokumenPageClient } from './page.client';
 import { formatDateShort } from '@/lib/utils';
 import type { Booking, Package, Document } from '@/types';
 
@@ -39,11 +39,6 @@ export default async function DokumenPage() {
     );
   }
 
-  const documents = booking.documents ?? [];
-  const requiredDocs = ['passport', 'ktp', 'kk', 'foto_3x4', 'vaccine_cert'] as const;
-  const verifiedCount = documents.filter((d) => d.status === 'verified').length;
-  const totalRequired = requiredDocs.length;
-
   return (
     <div>
       {/* Header */}
@@ -56,34 +51,6 @@ export default async function DokumenPage() {
             {booking.package?.name} · {formatDateShort(booking.package?.departure_date ?? '')}
           </p>
           <StatusBadge status={booking.status} />
-        </div>
-      </div>
-
-      {/* Progress */}
-      <div className="widget-card" style={{ marginBottom: 'var(--space-5)' }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 'var(--space-3)' }}>
-          <span style={{ fontSize: 'var(--text-body-sm)', fontWeight: 'var(--font-weight-medium)', color: 'var(--color-text-secondary)' }}>
-            Progress Dokumen
-          </span>
-          <span style={{ fontSize: 'var(--text-body-sm)', fontWeight: 'var(--font-weight-bold)', color: 'var(--color-forest-700)' }}>
-            {verifiedCount} / {totalRequired} terverifikasi
-          </span>
-        </div>
-        <div style={{ height: '6px', background: 'var(--color-border-light)', borderRadius: 'var(--radius-pill)', overflow: 'hidden' }}>
-          <div
-            style={{
-              height: '100%',
-              width: `${(verifiedCount / totalRequired) * 100}%`,
-              background: verifiedCount === totalRequired ? 'var(--color-success-icon)' : 'var(--color-forest-500)',
-              borderRadius: 'var(--radius-pill)',
-              transition: 'width 0.5s ease',
-            }}
-            role="progressbar"
-            aria-valuenow={verifiedCount}
-            aria-valuemin={0}
-            aria-valuemax={totalRequired}
-            aria-label={`${verifiedCount} dari ${totalRequired} dokumen terverifikasi`}
-          />
         </div>
       </div>
 
@@ -105,20 +72,7 @@ export default async function DokumenPage() {
         Pastikan dokumen terlihat jelas dan tidak terpotong.
       </div>
 
-      {/* Document cards */}
-      <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-3)' }}>
-        {requiredDocs.map((docType) => {
-          const doc = documents.find((d) => d.doc_type === docType);
-          return (
-            <DocumentCard
-              key={docType}
-              docType={docType}
-              document={doc}
-              isRequired
-            />
-          );
-        })}
-      </div>
+      <DokumenPageClient booking={booking} user={authUser} />
     </div>
   );
 }

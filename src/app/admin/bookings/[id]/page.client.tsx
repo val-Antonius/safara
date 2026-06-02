@@ -128,7 +128,7 @@ export function BookingDetailClient({ booking, currentUserId, currentUserRole }:
       <div className="booking-detail-grid">
 
         {/* Main content */}
-        <div>
+        <div style={{ minWidth: 0 }}>
           {/* Section tabs */}
           <div className="detail-tabs">
             {(['info', 'docs', 'payments', 'log'] as const).map((section) => {

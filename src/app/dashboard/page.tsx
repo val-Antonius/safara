@@ -449,22 +449,37 @@ function DocsState({ booking }: { booking: Booking & { package: Package; documen
 
   return (
     <div className="dashboard-grid" style={{ gap: 'var(--space-5)' }}>
-      {/* Status card */}
+      {/* Premium, minimal inline notification banner */}
       <div
-        className="widget-card"
         style={{
-          borderLeft: `3px solid ${inReview ? 'var(--color-info-icon)' : 'var(--color-warning-icon)'}`,
+          display: 'flex',
+          alignItems: 'center',
+          gap: 'var(--space-3)',
+          padding: 'var(--space-3) var(--space-4)',
+          background: inReview ? 'var(--color-info-bg)' : 'var(--color-warning-bg)',
+          border: `1px solid ${inReview ? 'var(--color-info-border)' : 'var(--color-warning-border)'}`,
+          borderRadius: 'var(--radius-md)',
+          color: inReview ? 'var(--color-info-text)' : 'var(--color-warning-text)',
+          fontSize: 'var(--text-caption)',
+          lineHeight: 'var(--line-height-snug)',
         }}
+        role="status"
       >
-        <p style={{ fontWeight: 'var(--font-weight-semibold)', color: 'var(--color-text-primary)', fontSize: 'var(--text-body-sm)', marginBottom: 'var(--space-2)' }}>
-          {inReview ? '📋 Dokumen Sedang Diverifikasi' : '📂 Lengkapi Dokumen Anda'}
-        </p>
-        <p style={{ color: 'var(--color-text-muted)', fontSize: 'var(--text-caption)', lineHeight: 'var(--line-height-relaxed)' }}>
-          {inReview
-            ? 'Tim Safara sedang memeriksa dokumen Anda. Proses ini biasanya memakan waktu 1-2 hari kerja.'
-            : 'Upload semua dokumen yang diperlukan untuk melanjutkan proses pendaftaran.'
-          }
-        </p>
+        {inReview ? (
+          <>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ flexShrink: 0 }}>
+              <circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/>
+            </svg>
+            <span><strong>Dokumen Sedang Diverifikasi:</strong> Tim Safara sedang memeriksa berkas Anda (estimasi 1-2 hari kerja).</span>
+          </>
+        ) : (
+          <>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ flexShrink: 0 }}>
+              <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="17"/>
+            </svg>
+            <span><strong>Lengkapi Dokumen Anda:</strong> Silakan unggah semua berkas wajib di bawah untuk memproses pendaftaran.</span>
+          </>
+        )}
       </div>
 
       {/* Dokumen list */}

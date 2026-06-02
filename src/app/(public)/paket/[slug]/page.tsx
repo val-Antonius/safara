@@ -1,10 +1,11 @@
 import { createPublicClient } from '@/lib/supabase/server';
 import { notFound } from 'next/navigation';
+import Link from 'next/link';
 import { Navbar } from '@/components/landing/Navbar';
 import { Footer } from '@/components/landing/Footer';
 import { DetailBookingCTA } from '@/components/landing/DetailBookingCTA';
 import { formatRupiah, formatDate, getRemainingSeats } from '@/lib/utils';
-import { Clock, Hotel, Plane, CheckCircle2, MapPin, ShieldAlert } from 'lucide-react';
+import { Clock, Hotel, Plane, CheckCircle2, MapPin, ShieldAlert, ArrowLeft } from 'lucide-react';
 import type { Package } from '@/types';
 import type { Metadata } from 'next';
 
@@ -101,6 +102,11 @@ export default async function PackageDetailPage({ params }: PageProps) {
         {/* Banner Hero */}
         <section className="package-detail__hero" style={{ background: bgGradient }}>
           <div className="package-detail__hero-inner">
+            <Link href="/#paket" className="package-detail__back-link">
+              <ArrowLeft size={16} />
+              <span>Kembali ke Pilihan Paket</span>
+            </Link>
+
             <div className="package-detail__badge-row">
               <span
                 className="badge"
@@ -237,15 +243,22 @@ export default async function PackageDetailPage({ params }: PageProps) {
                   {p.itinerary_json.map((item, idx) => (
                     <div key={idx} className="itinerary-item">
                       <div className="itinerary-item__dot" />
-                      <p className="itinerary-item__day">Hari {item.day}</p>
-                      <h3 className="itinerary-item__title">{item.title}</h3>
-                      <p className="itinerary-item__desc">{item.description}</p>
-                      {item.location && (
-                        <div className="itinerary-item__loc">
-                          <MapPin size={12} />
-                          <span>{item.location}</span>
+                      <div className="itinerary-item__day">
+                        <span className="itinerary-item__day-label">HARI</span>
+                        <span className="itinerary-item__day-num">{item.day}</span>
+                      </div>
+                      <div className="itinerary-item__content">
+                        <div className="itinerary-item__header">
+                          <h3 className="itinerary-item__title">{item.title}</h3>
+                          {item.location && (
+                            <div className="itinerary-item__loc">
+                              <MapPin size={12} />
+                              <span>{item.location}</span>
+                            </div>
+                          )}
                         </div>
-                      )}
+                        <p className="itinerary-item__desc">{item.description}</p>
+                      </div>
                     </div>
                   ))}
                 </div>

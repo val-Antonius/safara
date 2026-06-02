@@ -116,44 +116,57 @@ export function DocumentCard({ docType, document, onUpload, isRequired = true }:
           </div>
         </div>
 
-        <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-3)' }}>
-          <span className={config.badgeClass}>{config.statusLabel}</span>
+        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: 'var(--space-1)', flexShrink: 0 }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-3)' }}>
+            <span className={config.badgeClass}>{config.statusLabel}</span>
 
-          {canUpload && (
-            <label
-              htmlFor={`upload-${docType}`}
-              className="btn btn--dashboard-outline btn--sm"
-              style={{ cursor: 'pointer' }}
-              title="Upload dokumen"
-            >
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>
-              </svg>
-              Upload
-              <input
-                id={`upload-${docType}`}
-                type="file"
-                accept=".jpg,.jpeg,.png,.pdf"
-                onChange={handleFileChange}
-                style={{ display: 'none' }}
-                aria-label={`Upload ${label}`}
-              />
-            </label>
-          )}
+            {canUpload && (
+              <label
+                htmlFor={`upload-${docType}`}
+                className="btn btn--dashboard-outline btn--sm"
+                style={{ cursor: 'pointer' }}
+                title="Upload dokumen"
+              >
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/>
+                </svg>
+                Upload
+                <input
+                  id={`upload-${docType}`}
+                  type="file"
+                  accept=".jpg,.jpeg,.png,.pdf"
+                  onChange={handleFileChange}
+                  style={{ display: 'none' }}
+                  aria-label={`Upload ${label}`}
+                />
+              </label>
+            )}
 
-          {document?.file_url && status === 'verified' && (
-            <a
-              href={document.file_url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn btn--dashboard-outline btn--sm"
-              aria-label={`Lihat ${label}`}
+            {document?.file_url && status === 'verified' && (
+              <a
+                href={document.file_url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn--dashboard-outline btn--sm"
+                aria-label={`Lihat ${label}`}
+              >
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ flexShrink: 0 }}>
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>
+                </svg>
+                Lihat
+              </a>
+            )}
+          </div>
+          {status === 'verified' && document?.verified_at && (
+            <span
+              style={{
+                fontSize: 'var(--text-xs)',
+                color: 'var(--color-success-icon)',
+                marginTop: '2px',
+              }}
             >
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>
-              </svg>
-              Lihat
-            </a>
+              Diverifikasi {formatDateShort(document.verified_at)}
+            </span>
           )}
         </div>
       </div>
@@ -162,19 +175,6 @@ export function DocumentCard({ docType, document, onUpload, isRequired = true }:
       {status === 'revision_needed' && document?.admin_notes && (
         <p className="document-card__note" role="alert">
           ⚠ Catatan admin: {document.admin_notes}
-        </p>
-      )}
-
-      {/* Verified date */}
-      {status === 'verified' && document?.verified_at && (
-        <p
-          style={{
-            fontSize: 'var(--text-xs)',
-            color: 'var(--color-success-icon)',
-            marginTop: 'var(--space-2)',
-          }}
-        >
-          ✓ Diverifikasi {formatDateShort(document.verified_at)}
         </p>
       )}
     </div>

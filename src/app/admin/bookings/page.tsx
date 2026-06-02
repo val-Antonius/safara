@@ -5,7 +5,7 @@ import { StatusBadge } from '@/components/dashboard/StatusBadge';
 import { formatRupiah, formatDateShort } from '@/lib/utils';
 import type { Booking, Package, User, BookingStatus } from '@/types';
 
-export const metadata = { title: 'Kelola Booking' };
+export const metadata = { title: 'Pengelolaan Jemaah' };
 
 interface BookingWithRelations extends Booking {
   user: User;
@@ -58,7 +58,7 @@ export default async function AdminBookingsPage({
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 'var(--space-6)' }}>
         <div>
           <h1 style={{ fontSize: 'var(--text-heading-xl)', fontWeight: 'var(--font-weight-bold)', color: 'var(--color-forest-800)', marginBottom: 'var(--space-2)' }}>
-            Kelola Booking
+            Pengelolaan Jemaah
           </h1>
           <p style={{ fontSize: 'var(--text-body-sm)', color: 'var(--color-text-muted)' }}>
             Total {count ?? 0} booking
